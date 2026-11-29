@@ -18,13 +18,14 @@ function ProductCard({
     agregarProducto,
     esFavorito,
     alternarFavorito,
+    className = "",
 }) {
     const [imagenNoDisponible, setImagenNoDisponible] = useState(false);
     const [detalleAbierto, setDetalleAbierto] = useState(false);
     const cerrarDetalle = useCallback(() => setDetalleAbierto(false), []);
 
     return (
-        <article className="product-card">
+        <article className={`product-card ${className}`.trim()}>
             <div className="product-card__image">
                 <button
                     className="product-card__image-trigger"
@@ -56,6 +57,9 @@ function ProductCard({
                 >
                     {producto.disponible ? "Disponible" : "Agotado"}
                 </span>
+                {producto.esNovedad && (
+                    <span className="new-badge">Novedad</span>
+                )}
                 <button
                     className={`favorite-button ${esFavorito ? "favorite-button--active" : ""}`}
                     type="button"

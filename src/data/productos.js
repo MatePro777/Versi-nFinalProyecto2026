@@ -493,7 +493,29 @@ const imagenesPorProducto = {
   51: "https://images.pexels.com/photos/30723567/pexels-photo-30723567.jpeg?auto=compress&cs=tinysrgb&w=640",
 };
 
-export default producto.map((item) => ({
+const productosConImagen = producto.map((item) => ({
   ...item,
   imagen: imagenesPorProducto[item.id],
 }));
+
+export default productosConImagen;
+
+export function crearProductosDestacados(cantidad = 8) {
+  const candidatos = productosConImagen.filter((item) => item.disponible);
+
+  for (let indice = candidatos.length - 1; indice > 0; indice -= 1) {
+    const aleatorio = Math.floor(Math.random() * (indice + 1));
+    [candidatos[indice], candidatos[aleatorio]] = [
+      candidatos[aleatorio],
+      candidatos[indice],
+    ];
+  }
+
+  const descuentos = [10, 15, 20, 25];
+
+  return candidatos.slice(0, cantidad).map((item) => ({
+    ...item,
+    oferta: descuentos[Math.floor(Math.random() * descuentos.length)],
+    esNovedad: true,
+  }));
+}

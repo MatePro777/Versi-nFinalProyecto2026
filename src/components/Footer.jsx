@@ -1,10 +1,11 @@
 import { useEffect as usar_efecto, useState as usar_estado } from "react";
 import { abrirChatWhatsApp, crearEnlaceWhatsApp } from "../utils/whatsapp";
 
-function Footer({ telefonoWhatsApp }) {
+function Footer({ telefonoWhatsApp, reiniciarParaOtroCliente }) {
     const [sugerencias_abiertas, establecer_sugerencias_abiertas] = usar_estado(false);
     const [estado_envio, establecer_estado_envio] = usar_estado("");
     const [enlace_whatsapp, establecer_enlace_whatsapp] = usar_estado("");
+    const [error_reinicio, establecer_error_reinicio] = usar_estado("");
 
     usar_efecto(() => {
         if (!sugerencias_abiertas) return undefined;
@@ -21,6 +22,10 @@ function Footer({ telefonoWhatsApp }) {
         establecer_estado_envio("");
         establecer_enlace_whatsapp("");
         establecer_sugerencias_abiertas(true);
+    }
+
+    function reiniciar_aplicacion() {
+        establecer_error_reinicio(reiniciarParaOtroCliente());
     }
 
     function preparar_sugerencia(evento) {
@@ -63,7 +68,7 @@ function Footer({ telefonoWhatsApp }) {
         <footer className="footer">
             <p>© 2026 EL LIRIO · Gracias por apoyar a la tienda local</p>
             <div className="footer-actions">
-                <span className="footer-contact">Contacto:</span>
+                <span className="footer-contact">Contacto: +52 55 6736 4194</span>
                 <button
                     className="sugerencia-trigger"
                     type="button"
@@ -71,7 +76,19 @@ function Footer({ telefonoWhatsApp }) {
                 >
                     Enviar sugerencia
                 </button>
+                <button
+                    className="sugerencia-trigger"
+                    type="button"
+                    onClick={reiniciar_aplicacion}
+                >
+                    Resetear la App
+                </button>
             </div>
+            {error_reinicio && (
+                <p className="footer-reset-error" role="alert">
+                    {error_reinicio}
+                </p>
+            )}
 
             {sugerencias_abiertas && (
                 <div className="sugerencia-overlay">

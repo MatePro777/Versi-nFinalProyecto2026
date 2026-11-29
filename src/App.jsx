@@ -5,7 +5,7 @@ import Footer from "./components/Footer";
 import AccesoCliente from "./components/AccesoCliente";
 import Catalogo from "./pages/Catalogo";
 import Home from "./pages/Home";
-import { precioConOferta } from "./data/productos";
+import { crearProductosDestacados, precioConOferta } from "./data/productos";
 import { abrirChatWhatsApp, crearEnlaceWhatsApp } from "./utils/whatsapp";
 
 const telefonoWhatsApp = "525567364194";
@@ -14,6 +14,7 @@ function App() {
     const [paginaActual, setPaginaActual] = useState("home");
     const [carrito, setCarrito] = useState([]);
     const [favoritos, setFavoritos] = useState([]);
+    const [productosDestacados] = useState(() => crearProductosDestacados());
     const [mensajeCompra, setMensajeCompra] = useState("");
     const [enlaceWhatsApp, setEnlaceWhatsApp] = useState("");
     const [cliente, setCliente] = useState(() => {
@@ -34,6 +35,19 @@ function App() {
             return "No se pudieron guardar tus datos. Revisa la configuración del navegador e inténtalo de nuevo.";
         }
 
+        return "";
+    }
+
+    function reiniciarParaOtroCliente() {
+        try {
+            window.localStorage.removeItem("el-lirio-nombre");
+            window.localStorage.removeItem("el-lirio-direccion");
+        } catch (error) {
+            console.error("No se pudieron borrar los datos del cliente.", error);
+            return "No se pudieron borrar los datos. Revisa la configuración del navegador e inténtalo de nuevo.";
+        }
+
+        window.location.reload();
         return "";
     }
 
@@ -155,11 +169,15 @@ function App() {
                         agregarProducto={agregarProducto}
                         favoritos={favoritos}
                         alternarFavorito={alternarFavorito}
+                        productosDestacados={productosDestacados}
                     />
                 )}
             </main>
             
-            <Footer telefonoWhatsApp={telefonoWhatsApp} />
+            <Footer
+                telefonoWhatsApp={telefonoWhatsApp}
+                reiniciarParaOtroCliente={reiniciarParaOtroCliente}
+            />
         </div>
     );
 }
